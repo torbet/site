@@ -1,0 +1,36 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+
+import Layout from "@/layouts/subpage.astro";
+import { formatDay } from "@/lib/date.ts";
+
+import "katex/dist/katex.min.css";
+
+export async function getStaticPaths() {
+  return (await getCollection("writing")).map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<"writing">;
+}
+
+const { post } = Astro.props;
+const { title, date } = post.data;
+const { Content } = await render(post);
+---
+
+<Layout title={title}>
+  <header>
+    <h1>{title}</h1>
+    <time datetime={date.toISOString()} class="text-sm">
+      {formatDay(date)}
+    </time>
+  </header>
+
+  <article>
+    <Content />
+  </article>
+</Layout>
