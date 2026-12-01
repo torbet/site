@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  href?: string;
+}
+
+const { title, href } = Astro.props;
+const Tag = href ? "a" : "div";
+---
+
+<li>
+  <Tag href={href} class="flex justify-between">
+    <h3>{title}</h3>
+    <slot name="aside" />
+  </Tag>
+  <slot />
+</li>
