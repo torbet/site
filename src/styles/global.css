@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@layer base {
+  h1 {
+    @apply text-2xl font-bold tracking-tight text-neutral-900;
+  }
+
+  h3 {
+    @apply text-sm font-medium text-neutral-900;
+  }
+
+  time {
+    @apply text-xs text-neutral-500;
+  }
+
+  article {
+    @apply prose prose-sm prose-neutral;
+
+    > :first-child {
+      @apply mt-0;
+    }
+
+    a[data-footnote-ref] {
+      @apply ml-0.5;
+    }
+
+    .katex-display {
+      @apply overflow-x-auto py-2;
+    }
+  }
+
+  a:not(:has(> h3)) {
+    @apply font-normal text-neutral-900 underline decoration-wavy underline-offset-2;
+
+    &:hover {
+      @apply underline-offset-4;
+    }
+
+    &[href="/"] {
+      &::before {
+        @apply mr-0.5 inline-block transition-transform;
+        content: "\2190";
+      }
+
+      &:hover::before {
+        @apply -translate-x-1;
+      }
+    }
+
+    &:not([href="/"], [href^="#"]) {
+      &::after {
+        @apply ml-0.5 inline-block transition-transform;
+        content: "\2197";
+      }
+
+      &:hover::after {
+        @apply translate-x-0.5 -translate-y-0.5;
+      }
+    }
+  }
+
+  a:hover h3 {
+    @apply underline decoration-wavy underline-offset-4;
+  }
+}
