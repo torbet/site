@@ -1,0 +1,77 @@
+---
+import { getCollection } from "astro:content";
+
+import Row from "@/components/row.astro";
+import Section from "@/components/section.astro";
+import Layout from "@/layouts/page.astro";
+import { formatDay, formatMonth } from "@/lib/date.ts";
+
+const writing = (await getCollection("writing")).sort((a, b) => +b.data.date - +a.data.date);
+const work = (await getCollection("work")).sort((a, b) => +b.data.start - +a.data.start);
+const projects = (await getCollection("projects")).sort((a, b) => a.data.rank - b.data.rank);
+---
+
+<Layout>
+  <header>
+    <h1>Guy Torbet</h1>
+  </header>
+
+  <p>
+    I'm the founding engineer at <a href="https://wholesum.tech">Wholesum</a>, building causal
+    systems that understand qualitative data at scale.
+  </p>
+
+  <p>
+    Currently living in Edinburgh, Scotland and graduated from the University of Edinburgh with
+    first-class honours in artificial intelligence and computer science.
+  </p>
+
+  <p>
+    Playing guitar, losing at <a href="https://chess.com/member/guy">chess</a>.
+  </p>
+
+  <nav class="flex gap-4">
+    <a href="/now">
+      <span class="mr-2 inline-block align-middle">
+        <span class="absolute size-2 animate-ping rounded-full bg-green-400" />
+        <span class="block size-2 rounded-full bg-green-400" />
+      </span>
+      Now
+    </a>
+    <a href="https://github.com/torbet">GitHub</a>
+    <a href="https://linkedin.com/in/torbet">LinkedIn</a>
+    <a href="/Guy-Torbet-CV.pdf">CV</a>
+  </nav>
+
+  <Section title="Writing">
+    {writing.map(({ id, data }) => (
+      <Row title={data.title} href={`/writing/${id}`}>
+        <time slot="aside" datetime={data.date.toISOString()}>
+          {formatDay(data.date)}
+        </time>
+      </Row>
+    ))}
+  </Section>
+
+  <Section title="Work">
+    {work.map(({ data }) => (
+      <Row title={data.company}>
+        <time slot="aside" datetime={data.start.toISOString()}>
+          {formatMonth(data.start)} – {data.end ? formatMonth(data.end) : "Present"}
+        </time>
+        <p>{data.role}</p>
+      </Row>
+    ))}
+  </Section>
+
+  <Section title="Projects">
+    {projects.map(({ data }) => (
+      <Row title={data.title}>
+        <a slot="aside" href={data.repo} class="text-xs text-neutral-500">
+          Code
+        </a>
+        <p>{data.description}</p>
+      </Row>
+    ))}
+  </Section>
+</Layout>
