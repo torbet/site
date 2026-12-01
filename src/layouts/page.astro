@@ -1,0 +1,25 @@
+---
+import "@/styles/global.css";
+
+interface Props {
+  title?: string;
+}
+
+const { title } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Founding engineer with experience building, deploying and scaling systems across industries."
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <title>{title ? `${title} | Guy Torbet` : "Guy Torbet"}</title>
+  </head>
+  <body class="mx-auto flex max-w-prose flex-col gap-8 px-8 py-16 text-sm leading-relaxed text-pretty text-neutral-700 antialiased">
+    <slot />
+  </body>
+</html>
