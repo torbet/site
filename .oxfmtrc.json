@@ -1,0 +1,5 @@
+{
+  "astro": true,
+  "sortImports": { "sortSideEffects": true },
+  "sortTailwindcss": true
+}
