@@ -29,6 +29,10 @@
       @apply ml-0.5;
     }
 
+    img {
+      @apply rounded-lg;
+    }
+
     .katex-display {
       @apply overflow-x-auto py-2;
     }
