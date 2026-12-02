@@ -9,7 +9,7 @@ import remarkMath from "remark-math";
 export default defineConfig({
   site: "https://torbet.co",
   trailingSlash: "never",
-  build: { format: "file" },
+  build: { format: "file", assets: "assets" },
 
   vite: { plugins: [tailwindcss()] },
   integrations: [sitemap()],
