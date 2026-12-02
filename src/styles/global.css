@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@view-transition {
+  navigation: auto;
+}
+
 @layer base {
   h1 {
     @apply text-2xl font-bold tracking-tight text-neutral-900;
