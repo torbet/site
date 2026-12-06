@@ -11,9 +11,6 @@ const nows = (await getCollection("now")).sort((a, b) => +b.data.date - +a.data.
 ---
 
 <Layout title="Now">
-  <header>
-    <h1>Now</h1>
-  </header>
   <ul class="flex flex-col gap-4">
     {nows.map(async (now) => {
       const { Content } = await render(now);
