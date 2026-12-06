@@ -1,0 +1,87 @@
+<svg viewBox="0 0 480 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cipher-title cipher-desc">
+  <title id="cipher-title">How the cipher is generated</title>
+  <desc id="cipher-desc">Each character of "Hello," becomes its character code, plus a repeating shift key, modulo 256, giving the first six numbers of the cipher.</desc>
+  <style>
+    svg { fill: #fff; stroke: #d4d4d4 }
+    text { stroke: none; font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #171717; text-anchor: middle }
+    .label { font: 600 12px ui-sans-serif, system-ui, sans-serif; text-anchor: start }
+    .note { font: italic 11px ui-sans-serif, system-ui, sans-serif; text-anchor: start }
+    .sub { font-size: 10px; text-anchor: start }
+    .sub, .note, .muted { fill: #737373 }
+    .input { fill: #fafafa }
+    .big { font-size: 16px; font-weight: 600 }
+    .bold { font-weight: 600 }
+    .wrap { stroke: #171717; stroke-width: 1.5 }
+    .dark { fill: #171717; stroke: #171717 }
+    .light { fill: #fff }
+  </style>
+  <defs>
+    <rect id="cell" width="52" height="32" rx="4" />
+    <g id="row">
+      <use href="#cell" x="112" />
+      <use href="#cell" x="172" />
+      <use href="#cell" x="232" />
+      <use href="#cell" x="292" />
+      <use href="#cell" x="352" />
+      <use href="#cell" x="412" />
+    </g>
+  </defs>
+
+  <g transform="translate(0 16)">
+    <text class="label" x="4" y="20">Character</text>
+    <use href="#row" class="input" />
+    <text class="big" y="22">
+      <tspan x="138">H</tspan><tspan x="198">e</tspan><tspan x="258">l</tspan>
+      <tspan x="318">l</tspan><tspan x="378">o</tspan><tspan x="438">,</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(0 60)">
+    <text class="label" x="4" y="20">Char code</text>
+    <use href="#row" />
+    <text y="20">
+      <tspan x="138">72</tspan><tspan x="198">101</tspan><tspan x="258">108</tspan>
+      <tspan x="318">108</tspan><tspan x="378">111</tspan><tspan x="438">44</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(0 104)">
+    <text class="label" x="4" y="14">+ Shift</text>
+    <text class="sub" x="4" y="28">cycles a, b, c</text>
+    <use href="#row" class="input" />
+    <text y="20">
+      <tspan x="138"><tspan class="muted">a</tspan> 86</tspan>
+      <tspan x="198"><tspan class="muted">b</tspan> 249</tspan>
+      <tspan x="258"><tspan class="muted">c</tspan> 94</tspan>
+      <tspan x="318"><tspan class="muted">a</tspan> 86</tspan>
+      <tspan x="378"><tspan class="muted">b</tspan> 249</tspan>
+      <tspan x="438"><tspan class="muted">c</tspan> 94</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(0 148)">
+    <text class="label" x="4" y="20">= Sum</text>
+    <use href="#row" />
+    <use href="#cell" class="wrap" x="172" />
+    <use href="#cell" class="wrap" x="352" />
+    <text y="20">
+      <tspan x="138">158</tspan><tspan x="198">350</tspan><tspan x="258">202</tspan>
+      <tspan x="318">194</tspan><tspan x="378">360</tspan><tspan x="438">138</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(0 192)">
+    <text class="label" x="4" y="14">Cipher</text>
+    <text class="sub" x="4" y="28">sum mod 256</text>
+    <use href="#row" />
+    <use href="#cell" class="dark" x="172" />
+    <use href="#cell" class="dark" x="352" />
+    <text class="bold" y="20">
+      <tspan x="138">158</tspan><tspan class="light" x="198">94</tspan><tspan x="258">202</tspan>
+      <tspan x="318">194</tspan><tspan class="light" x="378">104</tspan><tspan x="438">138</tspan>
+    </text>
+  </g>
+
+  <path d="M4 244H476" stroke="#d4d4d4" />
+  <text class="note" x="4" y="264">Dark cells wrapped past 255, e.g. 350 − 256 = 94.</text>
+</svg>

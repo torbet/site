@@ -3,9 +3,7 @@ title: Gambit Research Cipher
 date: 2026-07-07
 ---
 
-This was a particularly fun interview puzzle from [Gambit Research](https://gambitresearch.com/quiz).
-
-The cipher below supposedly contains a message to help you land a job there!
+[Gambit Research](https://gambitresearch.com/quiz) has a puzzle on their site: a grid of 150 numbers that supposedly hides a message to help you land a job there.
 
 ```
 158  94 202 194 104 138 118  60 205 196  96 208 183 109 211
@@ -20,7 +18,7 @@ The cipher below supposedly contains a message to help you land a job there!
 196  92 195 144  25 142 142  44 196 134  93 193 138  41 142
 ```
 
-After some digging into the page source, we can find the following JavaScript detailing how the cipher was generated.
+The page source includes the function that generated it.
 
 ```typescript
 // You're on the right path!
@@ -42,11 +40,16 @@ function scramble(message, a, b, c) {
 }
 ```
 
-We can brute-force all `256^3` combinations of `a`, `b`, and `c` until we find a string that contains a likely word.
-In this case, we can look for the word "gambit" in the descrambled text.
+It is a Caesar cipher with three keys. Each character is shifted by `a`, `b` or `c`, cycling every three characters, and the result wraps at 256. We don't know the keys or the message.
+
+## Brute force
+
+Three keys with 256 values each is `256³ ≈ 16.7M` combinations, which is few enough to try them all. We only need a way to recognise the right one. The message is probably English and probably mentions the company, so we look for "gambit".
 
 ```python
 from itertools import product
+
+cipher = [158, 94, 202, ...]  # the 150 numbers above
 
 def descramble(cipher: list[int], a: int, b: int, c: int) -> str:
     shifts = (a, b, c)
@@ -59,36 +62,54 @@ for a, b, c in product(range(256), repeat=3):
         print(text, end="\n\n")
 ```
 
-We get the following results:
+Eight keys match, but only one reads cleanly:
+
+```
+a=86, b=249, c=94
+Hello, Congratulations for solving the Gambit challenge. Please send your solution and CV to icancode@gambitresearch.com quoting reference: 083f0dc400
+```
+
+The others are the same message with its case and punctuation scrambled:
 
 ```
 a=86, b=25, c=94
 HEllO, #onGraTulAtiOnsfoR sOlvIngthE GAmbIt ChaLleNge PLeaSe SenD yOursoLutIonanD C6 tO iCanCodE@gAmbItrEseArcH.cOm QuoTinG rEfeRenCe:08f0Dc40
---------------------------------------------------------------------------------
-a=86, b=25, c=126
-HELlO
-      #OnGRaTUlATiONsFoRsOLvINgThEGAMbIT CHaLLeNGePLEaSE SEnDyOUrSoLUtIOnAnDC6tOiCAnCOdE gAMbITrESeARcHcOM QUoTInGrEFeREnCE:8F0DC4
---------------------------------------------------------------------------------
-a=86, b=249, c=94
-Hello, Congratulations for solving the Gambit challenge. Please send your solution and CV to icancode@gambitresearch.com quoting reference: 083f0dc400
---------------------------------------------------------------------------------
-a=86, b=249, c=126
-HeLlo
-      COngRatUlaTioNs ForsoLviNg TheGaMbiT cHalLenGe.PlEasE sEndyoUr SolUtiOn AndCVtoicAncOde gaMbiTreSeaRchcoM qUotIngreFerEncE: 83F0dC40
---------------------------------------------------------------------------------
-a=118, b=25, c=94
-(ElLO,#oNGrATuLAtIOnSfOR SOlVInGtHE 'AmBItChALlENgE 0LeASeSeND YOuRsOLuTIoNaND #6 TO ICaNCoDE@GAmBItREsEArCH.COmQuOTiNG REfEReNCe0fDc0
---------------------------------------------------------------------------------
-a=118, b=25, c=126
-(ELLO
-     #ONGRATULATIONSFORSOLVINGTHE'AMBITCHALLENGE0LEASESENDYOURSOLUTIONAND#6TOICANCODE GAMBITRESEARCHCOMQUOTINGREFERENCEFDC
---------------------------------------------------------------------------------
-a=118, b=249, c=94
-(elLo,CoNgrAtuLatIonS fOr SolVinG tHe 'amBitchAllEngE. 0leAseseNd YouR sOluTioN aNd #V To IcaNcoDe@GamBitResEarCh.ComquOtiNg RefEreNce 03fdc00
---------------------------------------------------------------------------------
-a=118, b=249, c=126
-(eLLo
-     CONgRAtULaTIoNS FOrSoLViNG THe'aMBiTcHAlLEnGE.0lEAsEsENdYoUR SOlUTiON ANd#VToIcANcODe GaMBiTReSEaRChCoMqUOtINgReFErENcE 3FdC0
 ```
 
-Which are all variations of the same sentence, but we can see that `a=86`, `b=249`, `c=94` gives us the most readable version of the decoded message.
+There are eight matches because shifting a key by 32 flips the case of every letter it touches, and `.lower()` hides the difference. Here that happened to `b` (`249` and `25` differ by 32 modulo 256).
+
+## What the numbers are
+
+Now that the message is known, we can see where the first six numbers come from. Each character becomes its character code, is shifted by the next key in the cycle, and wraps back around at 256.
+
+![How the first six characters of the message become the first six numbers of the cipher](./cipher.svg)
+
+The wrap is why the numbers look random. `e` is 101, and adding `b = 249` gives 350, which wraps to 94. The result is no longer anywhere near the letter it came from.
+
+## Skipping the search
+
+Brute force works but wastes effort. The diagram shows that each key only affects every third number, so the three keys can be solved independently.
+
+The 15 numbers per row line up with the cycle of three. The first, fourth, seventh and so on all use `a`, the second, fifth and so on use `b`, and the rest use `c`. Each key can be attacked on its own column.
+
+A key can only be correct if every number in its column decodes to a printable character. That alone leaves 6, 11 and 10 candidates per column, and scoring each by how many lowercase letters and spaces it produces picks the right one every time.
+
+```python
+import string
+
+def crack(column: list[int]) -> int:
+    candidates = [
+        key for key in range(256)
+        if all(chr((value - key) % 256) in string.printable for value in column)
+    ]
+    return max(
+        candidates,
+        key=lambda key: sum(chr((v - key) % 256) in string.ascii_lowercase + " " for v in column),
+    )
+
+a, b, c = (crack(cipher[i::3]) for i in range(3))  # 86, 249, 94
+```
+
+That is 768 trial decryptions instead of 16.7 million, and no guessing at a word to search for.
+
+When parts of a key are independent, their search spaces add instead of multiplying. That is worth looking for before reaching for brute force.
