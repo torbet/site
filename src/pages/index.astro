@@ -33,10 +33,7 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.rank - 
 
   <nav class="flex gap-4">
     <a href="/now">
-      <span class="mr-2 inline-block align-middle">
-        <span class="absolute size-2 animate-ping rounded-full bg-green-400" />
-        <span class="block size-2 rounded-full bg-green-400" />
-      </span>
+      <span class="relative mr-2 inline-block size-2 rounded-full bg-green-400 align-middle before:absolute before:inset-0 before:animate-ping before:rounded-full before:bg-inherit" />
       Now
     </a>
     <a href="https://github.com/torbet" target="_blank">

@@ -10,16 +10,12 @@
     @apply text-2xl font-bold tracking-tight text-neutral-900;
   }
 
-  h3 {
-    @apply text-sm font-medium text-neutral-900;
-  }
-
   time {
     @apply text-xs text-neutral-500;
   }
 
   article {
-    @apply prose prose-sm prose-neutral text-wrap;
+    @apply prose prose-sm prose-neutral prose-a:font-normal prose-img:rounded-lg text-wrap;
 
     > :first-child {
       @apply mt-0;
@@ -29,46 +25,28 @@
       @apply ml-0.5;
     }
 
-    img {
-      @apply rounded-lg;
-    }
-
     .katex-display {
       @apply overflow-x-auto py-2;
     }
   }
 
-  a:not(:has(> h3)) {
-    @apply font-normal text-neutral-900 underline decoration-wavy underline-offset-2;
+  a {
+    @apply text-neutral-900 decoration-wavy;
 
-    &:hover {
-      @apply underline-offset-4;
+    :is(h2, h3) > & {
+      @apply underline-offset-4 hover:underline;
     }
 
-    &[href="/"] {
-      &::before {
-        @apply mr-0.5 inline-block transition-transform;
-        content: "\2190";
+    &:not(:is(h2, h3) > a) {
+      @apply underline underline-offset-2 hover:underline-offset-4;
+
+      &[href="/"] {
+        @apply before:mr-0.5 before:inline-block before:transition-transform before:content-['←'] hover:before:-translate-x-1;
       }
 
-      &:hover::before {
-        @apply -translate-x-1;
-      }
-    }
-
-    &:not([href="/"], [href^="#"]) {
-      &::after {
-        @apply ml-0.5 inline-block transition-transform;
-        content: "\2197";
-      }
-
-      &:hover::after {
-        @apply translate-x-0.5 -translate-y-0.5;
+      &:not([href="/"], [href^="#"]) {
+        @apply after:ml-0.5 after:inline-block after:transition-transform after:content-['↗'] hover:after:translate-x-0.5 hover:after:-translate-y-0.5;
       }
     }
-  }
-
-  a:hover h3 {
-    @apply underline decoration-wavy underline-offset-4;
   }
 }
