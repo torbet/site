@@ -19,7 +19,7 @@
   }
 
   article {
-    @apply prose prose-sm prose-neutral;
+    @apply prose prose-sm prose-neutral text-wrap;
 
     > :first-child {
       @apply mt-0;
