@@ -17,7 +17,10 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],
-      rehypePlugins: [rehypeKatex, [rehypeExternalLinks, { target: "_blank", rel: [] }]],
+      rehypePlugins: [
+        [rehypeKatex, { output: "mathml" }],
+        [rehypeExternalLinks, { target: "_blank", rel: [] }],
+      ],
     }),
     shikiConfig: { theme: "catppuccin-latte" },
   },

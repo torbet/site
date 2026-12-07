@@ -6,8 +6,6 @@ import Section from "@/components/section.astro";
 import Layout from "@/layouts/subpage.astro";
 import { formatDay } from "@/lib/date.ts";
 
-import "katex/dist/katex.min.css";
-
 const nows = (await getCollection("now")).sort((a, b) => +b.data.date - +a.data.date);
 ---
 

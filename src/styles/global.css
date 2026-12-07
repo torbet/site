@@ -25,7 +25,7 @@
       @apply ml-0.5;
     }
 
-    .katex-display {
+    math[display="block"] {
       @apply overflow-x-auto py-2;
     }
   }
