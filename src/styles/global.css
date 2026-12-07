@@ -33,11 +33,11 @@
   a {
     @apply text-neutral-900 decoration-wavy;
 
-    :is(h2, h3) > & {
+    h3 > & {
       @apply underline-offset-4 hover:underline;
     }
 
-    &:not(:is(h2, h3) > a) {
+    &:not(h3 > a) {
       @apply underline underline-offset-2 hover:underline-offset-4;
 
       &[href="/"] {

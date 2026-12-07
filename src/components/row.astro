@@ -2,17 +2,14 @@
 interface Props {
   title: string;
   href?: string;
-  as?: "h2" | "h3";
 }
 
-const { title, href, as: Heading = "h3" } = Astro.props;
+const { title, href } = Astro.props;
 ---
 
 <li>
-  <div class="flex justify-between">
-    <Heading class="font-medium text-neutral-900">
-      {href ? <a href={href}>{title}</a> : title}
-    </Heading>
+  <div class="flex items-baseline justify-between gap-4">
+    <h3 class="font-medium text-neutral-900">{href ? <a href={href}>{title}</a> : title}</h3>
     <slot name="aside" />
   </div>
   <slot />

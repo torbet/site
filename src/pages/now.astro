@@ -1,8 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
 
-import Row from "@/components/row.astro";
-import Section from "@/components/section.astro";
 import Layout from "@/layouts/subpage.astro";
 import { formatDay } from "@/lib/date.ts";
 
@@ -10,16 +8,19 @@ const nows = (await getCollection("now")).sort((a, b) => +b.data.date - +a.data.
 ---
 
 <Layout title="Now">
-  <Section>
-    {nows.map(async (now) => {
-      const { Content } = await render(now);
-      return (
-        <Row as="h2" title={formatDay(now.data.date)}>
-          <article class="mt-2">
-            <Content />
-          </article>
-        </Row>
-      );
-    })}
-  </Section>
+  {nows.map(async (now) => {
+    const { Content } = await render(now);
+    return (
+      <section class="flex flex-col gap-2">
+        <h2>
+          <time datetime={now.data.date.toISOString()} class="text-sm font-medium text-neutral-900">
+            {formatDay(now.data.date)}
+          </time>
+        </h2>
+        <article>
+          <Content />
+        </article>
+      </section>
+    );
+  })}
 </Layout>
