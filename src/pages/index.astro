@@ -37,7 +37,7 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.rank - 
     .
   </p>
 
-  <nav class="flex gap-4">
+  <nav class="flex flex-wrap gap-4">
     <a href="/now">
       <span class="relative mr-2 inline-block size-2 rounded-full bg-green-400 align-middle before:absolute before:inset-0 before:animate-ping before:rounded-full before:bg-inherit" />
       Now
@@ -59,7 +59,7 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.rank - 
   <Section title="Writing">
     {writing.map(({ id, data }) => (
       <Row title={data.title} href={`/writing/${id}`}>
-        <time slot="aside" datetime={data.date.toISOString()}>
+        <time slot="aside" datetime={data.date.toISOString()} class="shrink-0">
           {formatDay(data.date)}
         </time>
       </Row>
@@ -69,7 +69,7 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.rank - 
   <Section title="Work">
     {work.map(({ data }) => (
       <Row title={data.company}>
-        <time slot="aside" datetime={data.start.toISOString()}>
+        <time slot="aside" datetime={data.start.toISOString()} class="shrink-0">
           {formatMonth(data.start)} – {data.end ? formatMonth(data.end) : "Present"}
         </time>
         <p>{data.role}</p>
@@ -80,7 +80,7 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.rank - 
   <Section title="Projects">
     {projects.map(({ data }) => (
       <Row title={data.title}>
-        <a slot="aside" href={data.repo} class="text-xs text-neutral-500">
+        <a slot="aside" href={data.repo} target="_blank" class="shrink-0 text-xs text-neutral-500">
           Code
         </a>
         <p>{data.description}</p>
